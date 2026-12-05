@@ -64,7 +64,7 @@ function run (data, mailConfig, translation, callback) {
   })
 
   let text = ''
-  let html = '<ul>\n'
+  let html = '<ul class="date">\n'
 
   upcoming.forEach((list, days) => {
     if (!list || !list.length) {
@@ -79,7 +79,7 @@ function run (data, mailConfig, translation, callback) {
     }
 
     text += date.format('LL') + ' (' + in_days + ')\n'
-    html += '<li>' + date.format('LL') + ' (' + in_days + ')\n<ul>\n'
+    html += '<li><span class="date">' + date.format('LL') + '</span> <span class="in_days">(' + in_days + ')</span>\n<ul>\n'
 
     list.forEach(item => {
       let age = translation['age'].replace('%', item.anniversary)
@@ -91,7 +91,7 @@ function run (data, mailConfig, translation, callback) {
 
       text += '- ' + item.entity.name + ' (' + (translation[item.event.type] ?? item.event.type) + ', ' + age + ')\n' +
         '  ' + link + '\n'
-      html += '<li><a href="' + link + '">' + item.entity.name + '</a> (' + (translation[item.event.type] ?? item.event.type) + ', ' + age + ')</li>\n'
+      html += '<li class="item"><a href="' + link + '">' + item.entity.name + '</a> (' + (translation[item.event.type] ?? item.event.type) + ', ' + age + ')</li>\n'
     })
 
     text += '\n'

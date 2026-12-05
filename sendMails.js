@@ -39,6 +39,7 @@ config.default = {
 
 // Create a transporter using SMTP
 const transporter = nodemailer.createTransport(config.smtp)
+const mailCss = fs.readFileSync('mail.css')
 
 loadDatabase (args.file, (err, data) => {
   if (err) {
@@ -60,6 +61,8 @@ function run (data, mailConfig, callback) {
       console.error(err)
       return callback()
     }
+
+    html += '<style>' + mailCss + '</style>'
 
     if (config.smtp.signature) {
       text += '-- \n' + config.smtp.signature

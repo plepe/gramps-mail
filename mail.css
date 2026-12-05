@@ -1,0 +1,12 @@
+ul.date {
+  padding-left: 0;
+}
+ul.date > li {
+  margin-bottom: 1em;
+}
+ul.date > li > span.date {
+  font-weight: bold;
+}
+a {
+  color: black;
+}
