@@ -64,6 +64,8 @@ function run (data, mailConfig, translation, callback) {
   })
 
   let text = ''
+  let html = '<ul>\n'
+
   upcoming.forEach((list, days) => {
     if (!list || !list.length) {
       return
@@ -84,12 +86,14 @@ function run (data, mailConfig, translation, callback) {
       }
 
       text += '- ' + item.entity.name + ' (' + (translation[item.event.type] ?? item.event.type) + ', ' + age + ')\n'
+      html += '<li>' + item.entity.name + ' (' + (translation[item.event.type] ?? item.event.type) + ', ' + age + ')</li>\n'
     })
 
     text += '\n'
+    html += '</ul>\n'
   })
 
-  callback(null, text)
+  callback(null, text, html)
 }
 
 function getEventEntities (entities, eventHandle, select) {

@@ -52,14 +52,15 @@ loadDatabase (args.file, (err, data) => {
 })
 
 function run (data, mailConfig) {
-  compileText (data, mailConfig, (err, text) => {
+  compileText (data, mailConfig, (err, text, html) => {
     if (err) { return console.error(err) }
 
     transporter.sendMail({
       from: config.smtp.from, // sender address
       to: mailConfig.to, // list of recipients
       subject: "Kommende Jahrestage", // subject line
-      text
+      text,
+      html
     }, (err) => console.error(err));
   })
 }
