@@ -51,6 +51,8 @@ parser.add_argument('--today', {
 
 const args = parser.parse_args()
 
+const config = yaml.load(fs.readFileSync(args.config))
+
 mailConfig = {
   days: args.days,
   language: args.language,

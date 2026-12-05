@@ -28,7 +28,7 @@ parser.add_argument('-c', '--config', {
 
 const args = parser.parse_args()
 
-const config = yaml.load(fs.readFileSync('config.yaml'))
+const config = yaml.load(fs.readFileSync(args.config))
 
 config.default = {
   days: 14,
