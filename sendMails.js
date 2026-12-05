@@ -53,7 +53,7 @@ loadDatabase (args.file, (err, data) => {
 })
 
 function run (data, mailConfig, callback) {
-  compileText (data, mailConfig, (err, text) => {
+  compileText (data, mailConfig, (err, text, html) => {
     if (err) {
       console.error(err)
       return callback()
@@ -67,13 +67,14 @@ function run (data, mailConfig, callback) {
       from: config.smtp.from, // sender address
       to: mailConfig.to, // list of recipients
       subject: "Kommende Jahrestage", // subject line
-      text
+      text,
+      html
     }, (err) => {
       if (err) {
         console.error(err)
       }
 
       callback()
-    });
+    })
   })
 }
