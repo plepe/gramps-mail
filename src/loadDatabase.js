@@ -33,6 +33,7 @@ function run (body, callback) {
   Array.from(document.getElementsByTagName('person')).forEach(person => {
     const item = {
       id: person.getAttribute('id'),
+      type: person.tagName,
       handle: person.getAttribute('handle'),
       name: getPersonName(person),
       events: []
@@ -60,6 +61,7 @@ function run (body, callback) {
 
     const item = {
       id: family.getAttribute('id'),
+      type: family.tagName,
       handle: family.getAttribute('handle'),
       peopleUp: [],
       peopleDown: [],
