@@ -47,10 +47,18 @@ function evaluateFamilies (entities, select) {
         const families = Object.values(entities).filter(e => e.peopleUp && e.peopleUp.includes(entity.handle))
 
         families.forEach(family => {
+          select.push(family.id)
+
           family.peopleDown.forEach(handle => {
             const e = entities[handle]
             select.push(e.id)
             select = select.concat(evaluateFamilies(entities, [e.id + newDown]))
+          })
+
+          // also include parents of this family and family itself
+          family.peopleUp.forEach(handle => {
+            const e = entities[handle]
+            select.push(e.id)
           })
         })
       }
