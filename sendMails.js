@@ -52,6 +52,8 @@ loadDatabase (args.file, (err, data) => {
 })
 
 function run (data, mailConfig) {
+  mailConfig.general = config.general
+
   compileText (data, mailConfig, (err, text, html) => {
     if (err) { return console.error(err) }
 

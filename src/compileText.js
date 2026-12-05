@@ -85,8 +85,11 @@ function run (data, mailConfig, translation, callback) {
         age = translation['age_' + item.anniversary]
       }
 
-      text += '- ' + item.entity.name + ' (' + (translation[item.event.type] ?? item.event.type) + ', ' + age + ')\n'
-      html += '<li>' + item.entity.name + ' (' + (translation[item.event.type] ?? item.event.type) + ', ' + age + ')</li>\n'
+      const link = mailConfig.general.url + '/' + item.entity.type + '/' + item.entity.id
+
+      text += '- ' + item.entity.name + ' (' + (translation[item.event.type] ?? item.event.type) + ', ' + age + ')\n' +
+        '  ' + link
+      html += '<li><a href="' + link + '">' + item.entity.name + '</a> (' + (translation[item.event.type] ?? item.event.type) + ', ' + age + ')</li>\n'
     })
 
     text += '\n'

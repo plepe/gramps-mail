@@ -1,3 +1,6 @@
+general:
+  url: https://example.com
+
 smtp:
   from: Gramps-Mailer <gramps@example.com>
   host: localhost
