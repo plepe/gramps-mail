@@ -1,5 +1,4 @@
 function evaluateFamilies (entities, select) {
-  console.log(select)
   if (!select) { return null }
 
   select.forEach((id, i) => {
