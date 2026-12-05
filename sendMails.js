@@ -63,6 +63,8 @@ function run (data, mailConfig, callback) {
 
     if (config.smtp.signature) {
       text += '-- \n' + config.smtp.signature
+      html += '<span class="gmail_signature_prefix">-- </span><br>\n' +
+        '<div class="gmail_signature" data-smartmail="gmail_signature">' + config.smtp.signature + '</div>'
     }
 
     transporter.sendMail({
