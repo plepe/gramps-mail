@@ -4,6 +4,11 @@ const loadTranslation = require('./loadTranslation.js')
 const selected = require('./selected.js')
 const evaluateFamilies = require('./evaluateFamilies.js')
 
+const statusSymbols = {
+  deceased: '†',
+  divorced: '⚮'
+}
+
 module.exports = function compileText (data, mailConfig, callback) {
   loadTranslation(mailConfig.language, (err, translation) => {
     if (err) { return callback(err) }
@@ -89,9 +94,16 @@ function run (data, mailConfig, translation, callback) {
 
       const link = mailConfig.general.url + '/' + item.entity.type + '/' + item.entity.id
 
-      text += '- ' + item.entity.name + ' (' + (translation[item.event.type] ?? item.event.type) + ', ' + age + ')\n' +
+      let status = null
+      Object.entries(statusSymbols).forEach(([type, symbol]) => {
+        if (item.entity[type]) {
+          status = symbol
+        }
+      })
+
+      text += '- ' + item.entity.name + (status ? ' ' + status : '') + ' (' + (translation[item.event.type] ?? item.event.type) + ', ' + age + ')\n' +
         '  ' + link + '\n'
-      html += '<li class="item"><a href="' + link + '">' + item.entity.name + '</a> (' + (translation[item.event.type] ?? item.event.type) + ', ' + age + ')</li>\n'
+      html += '<li class="item"><a href="' + link + '">' + item.entity.name + '</a>' + (status ? ' <span class="status">' + status + '</span>' : '') + ' (' + (translation[item.event.type] ?? item.event.type) + ', ' + age + ')</li>\n'
     })
 
     text += '\n'

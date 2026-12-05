@@ -40,8 +40,15 @@ function run (body, callback) {
     }
 
     Array.from(person.querySelectorAll('eventref')).forEach(eventref => {
+      const eventId = eventref.getAttribute('hlink')
+      const event = events[eventId]
+
       if (eventref.getAttribute('role') === 'Primary') {
-        item.events.push(eventref.getAttribute('hlink'))
+        item.events.push(eventId)
+      }
+
+      if (event.type === 'Death') {
+        item.deceased = true
       }
     })
 
@@ -65,7 +72,7 @@ function run (body, callback) {
       handle: family.getAttribute('handle'),
       peopleUp: [],
       peopleDown: [],
-      name: (entities[person0] ? entities[person0].name : '?') + ' & ' + (entities[person1] ? entities[person1].name : '?'),
+      name: formatName(entities[person0]) + ' & ' + formatName(entities[person1]),
       events: []
     }
 
@@ -79,8 +86,15 @@ function run (body, callback) {
     item.peopleDown = Array.from(family.querySelectorAll('childref')).map(childref => childref.getAttribute('hlink'))
 
     Array.from(family.querySelectorAll('eventref')).forEach(eventref => {
+      const eventId = eventref.getAttribute('hlink')
+      const event = events[eventId]
+
       if (eventref.getAttribute('role') === 'Family') {
-        item.events.push(eventref.getAttribute('hlink'))
+        item.events.push(eventId)
+      }
+
+      if (event.type === 'Divorce') {
+        item.divorced = true
       }
     })
 
@@ -107,4 +121,18 @@ function getAttribute (item, selector, attribute) {
 function getPersonName (person) {
   const nameValue = person.querySelector('name')
   return (getTextContent(nameValue, 'first') ?? '?') + ' ' + getTextContent(nameValue, 'surname')
+}
+
+function formatName (person) {
+  if (!person) {
+    return '?'
+  }
+
+  let result = person.name
+
+  if (person.deceased) {
+    result += ' †'
+  }
+
+  return result
 }
